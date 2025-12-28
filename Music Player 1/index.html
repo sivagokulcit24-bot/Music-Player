@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Music Player — Prototype</title>
+	<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+	<header class="topbar">
+		<h1 class="brand">My Player</h1>
+		<div class="top-actions">
+			<input id="filePicker" type="file" accept="audio/*" multiple hidden />
+			<button id="addFiles">Add files</button>
+			<button id="toggleTheme">Theme</button>
+		</div>
+	</header>
+
+	<main class="layout">
+		<aside class="library">
+			<div class="search">
+				<input id="search" placeholder="Search songs, artists, albums" />
+			</div>
+			<div class="library-list" id="libraryList"></div>
+		</aside>
+
+		<section class="now-playing" id="nowPlaying">
+			<div class="artwork" id="artwork">Album</div>
+			<div class="meta">
+				<div class="title" id="trackTitle">No track selected</div>
+				<div class="artist" id="trackArtist">—</div>
+			</div>
+
+			<div class="controls">
+				<div class="buttons">
+					<button id="prev">⏮</button>
+					<button id="play">▶️</button>
+					<button id="next">⏭</button>
+				</div>
+				<div class="progress">
+					<span id="timeCurrent">0:00</span>
+					<input id="seek" type="range" min="0" max="100" value="0" />
+					<span id="timeTotal">0:00</span>
+				</div>
+				<div class="extras">
+					<input id="volume" type="range" min="0" max="1" step="0.01" value="1" />
+				</div>
+			</div>
+
+			<div class="queue" id="queueList"></div>
+		</section>
+	</main>
+
+	<footer class="mini-player" id="miniPlayer">
+		<div class="mp-left">
+			<div class="mp-art" id="mpArt"></div>
+			<div class="mp-meta">
+				<div id="mpTitle">No track</div>
+				<div id="mpArtist">—</div>
+			</div>
+		</div>
+		<div class="mp-controls">
+			<button id="mpPrev">⏮</button>
+			<button id="mpPlay">▶️</button>
+			<button id="mpNext">⏭</button>
+		</div>
+	</footer>
+
+	<audio id="audio"></audio>
+
+	<script src="app.js"></script>
+</body>
+</html>
